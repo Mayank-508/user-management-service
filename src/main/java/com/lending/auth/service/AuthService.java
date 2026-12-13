@@ -26,10 +26,12 @@ public class AuthService {
     }
 
     @Transactional
-    public void signup(SignupRequest request) {
+    public SignupResponse signup(SignupRequest request) {
         String email = request.email().trim().toLowerCase();
         if (users.existsByEmail(email)) throw new IllegalArgumentException("An account with this email already exists");
-        users.save(new User(email, encoder.encode(request.password()), Role.CUSTOMER));
+        User user=users.save(new User(email, encoder.encode(request.password()), Role.CUSTOMER));
+        return new SignupResponse(user.getEmail(), user.getRole());
+
     }
 
     public AuthResponse login(LoginRequest request) {

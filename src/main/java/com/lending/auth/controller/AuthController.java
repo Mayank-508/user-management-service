@@ -17,8 +17,8 @@ public class AuthController {
 
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
-    public void signup(@Valid @RequestBody SignupRequest request) {
-        auth.signup(request);
+    public SignupResponse signup(@Valid @RequestBody SignupRequest request) {
+       return auth.signup(request);
     }
 
     @PostMapping("/login")
