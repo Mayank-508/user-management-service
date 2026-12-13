@@ -1,0 +1,1 @@
+This ZIP does not include mvnw/mvnw.cmd. IntelliJ can import and run the Maven project using its configured Maven installation. To run commands in PowerShell, configure Maven or generate a Maven Wrapper from an installed Maven environment.

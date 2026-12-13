@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.env
+*.log
+
+# Ignore local database configuration containing credentials
+src/main/resources/application.properties
